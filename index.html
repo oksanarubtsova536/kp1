@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактивное КП — Управление финансовыми потоками БЦ, ТЦ, ТРЦ и МФК</title>
+  <style>
+    :root {
+      --bg: #080d16;
+      --bg-elevated: #0f1726;
+      --bg-card: #131e31;
+      --bg-card-hover: #18253c;
+      --bg-input: #0a111d;
+      --border: #22304a;
+      --border-strong: #31466b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-hover: #0ea5e9;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #34d399);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #08101b;
+      flex-shrink: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #06101d;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 40px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 10%, rgba(52, 211, 153, 0.10), transparent 42%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4.2vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .segment-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .segment-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .segment-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segment-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card);
+    }
+
+    .segment-btn.is-active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), rgba(19, 30, 49, 0.95));
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
+    }
+
+    .segment-code {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .segment-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .segment-insight {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .segment-insight strong {
+      color: var(--text);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-step {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    /* Simulator Layout */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .control-label {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .control-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-elevated);
+      box-shadow: 0 0 0 1px var(--accent);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-elevated);
+      cursor: pointer;
+    }
+
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Scenario Switcher */
+    .scenario-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+
+    .scenario-btn {
+      padding: 9px 8px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .scenario-btn.is-active {
+      background: var(--bg-card-hover);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .kpi-card.highlight {
+      border-color: rgba(52, 211, 153, 0.38);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.08), var(--bg-card));
+    }
+
+    .kpi-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .kpi-value.emerald { color: var(--emerald); }
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.amber { color: var(--amber); }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* Chart Card */
+    .chart-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Breakdown bars */
+    .breakdown-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+
+    .breakdown-track {
+      grid-column: 1 / -1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .breakdown-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .disclaimer {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 38, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    /* Roadmap & Problem Checkboxes */
+    .roadmap-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .lever-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lever-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lever-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card);
+    }
+
+    .lever-card.is-selected {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .lever-card input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lever-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .lever-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .phase-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .phase-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .phase-1 { background: var(--accent-soft); color: var(--accent); }
+    .phase-2 { background: var(--amber-soft); color: var(--amber); }
+    .phase-3 { background: var(--emerald-soft); color: var(--emerald); }
+
+    .phase-tasks {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .phase-tasks li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .phase-tasks li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+    }
+
+    /* Tariffs */
+    .tariff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tariff-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .tariff-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .tariff-card.is-selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09), var(--bg-elevated));
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .tariff-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .tariff-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding-right: 78px;
+    }
+
+    .tariff-duration {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      margin-top: -10px;
+    }
+
+    .tariff-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tariff-payback {
+      font-size: 0.82rem;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .tariff-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      flex: 1;
+    }
+
+    .tariff-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .check-icon {
+      color: var(--emerald);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      gap: 10px;
+      max-width: 860px;
+    }
+
+    .faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    .faq-plus {
+      color: var(--accent);
+      font-size: 1.2rem;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    /* Final Summary + Form */
+    .summary-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .summary-cell {
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .summary-cell-label {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .summary-cell-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
+    .toast.is-visible {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 9px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .footer {
+      padding: 26px 0;
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .sim-layout,
+      .roadmap-layout,
+      .summary-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .tariff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .segment-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .segment-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+      }
+
+      .nav.is-open {
+        display: block;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 40px 0 32px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+    }
+
+    /* Print / PDF styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .header, .menu-toggle, .summary-actions, #leadForm, .toast, .footer {
+        display: none !important;
+      }
+      .panel, .kpi-card, .tariff-card, .phase-box, .lever-card, .summary-cell, .chart-box {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .section {
+        padding: 20px 0;
+        border-color: #cbd5e1;
+      }
+      .text-muted, .kpi-title, .section-sub, .segment-desc, .lever-desc, .tariff-list {
+        color: #334155 !important;
+      }
+      .summary-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h6"></path>
+          </svg>
+        </span>
+        <span>CashFlow Estate</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#simulator">Рентген потерь</a></li>
+          <li><a class="nav-link" href="#roadmap">План 90 дней</a></li>
+          <li><a class="nav-link" href="#tariffs">Форматы работы</a></li>
+          <li><a class="nav-link" href="#faq">Вопросы</a></li>
+          <li><a class="btn btn-primary btn-sm" href="#summary">Резюме и заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Object Selector -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Интерактивное коммерческое предложение · БЦ / ТЦ / ТРЦ / МФК</div>
+        <h1 class="hero-title">Узнайте, сколько денежного потока теряет ваш объект — и как вернуть его за 90 дней</h1>
+        <p class="hero-subtitle">
+          Вместо презентации на 30 слайдов — живой расчёт под параметры вашей недвижимости. Выберите тип объекта, скорректируйте цифры и получите готовое резюме с оценкой эффекта и форматом внедрения.
+        </p>
+
+        <div class="segment-label">Шаг 1. Выберите тип объекта</div>
+        <div class="segment-grid" id="segmentGrid">
+          <button type="button" class="segment-btn is-active" data-segment="bc">
+            <span class="segment-code">БЦ</span>
+            <span class="segment-desc">Бизнес-центр (офисы, паркинг)</span>
+          </button>
+          <button type="button" class="segment-btn" data-segment="tc">
+            <span class="segment-code">ТЦ</span>
+            <span class="segment-desc">Торговый центр (районный / городской)</span>
+          </button>
+          <button type="button" class="segment-btn" data-segment="trc">
+            <span class="segment-code">ТРЦ</span>
+            <span class="segment-desc">Торгово-развлекательный центр</span>
+          </button>
+          <button type="button" class="segment-btn" data-segment="mfk">
+            <span class="segment-code">МФК</span>
+            <span class="segment-desc">Многофункциональный комплекс</span>
+          </button>
+        </div>
+
+        <div class="segment-insight" id="segmentInsight"></div>
+      </div>
+    </section>
+
+    <!-- Simulator -->
+    <section class="section" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-step">Шаг 2 · Интерактивный рентген</div>
+          <h2 class="section-title">Модель потерь и потенциала роста NOI</h2>
+          <p class="section-sub">
+            Передвиньте ползунки под масштаб вашего объекта. Расчёт автоматически пересчитает потенциальный возврат денежного потока, высвобождение оборота из дебиторки и влияние на рыночную стоимость объекта.
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Controls -->
+          <div class="panel">
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="glaInput">Арендопригодная площадь (GLA)</label>
+                <span class="control-val" id="glaVal"></span>
+              </div>
+              <input type="range" id="glaInput" min="3000" max="120000" step="1000" value="18000">
+              <div class="range-hints"><span>3 000 м²</span><span>120 000 м²</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="revInput">Средняя выручка в месяц</label>
+                <span class="control-val" id="revVal"></span>
+              </div>
+              <input type="range" id="revInput" min="3" max="250" step="1" value="35">
+              <div class="range-hints"><span>3 млн ₽</span><span>250 млн ₽</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="debtInput">Просроченная дебиторка арендаторов</label>
+                <span class="control-val" id="debtVal"></span>
+              </div>
+              <input type="range" id="debtInput" min="0" max="25" step="0.5" value="8">
+              <div class="range-hints"><span>0% от месячного потока</span><span>25%</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="opexInput">Доля операционных расходов (OPEX)</label>
+                <span class="control-val" id="opexVal"></span>
+              </div>
+              <input type="range" id="opexInput" min="12" max="48" step="1" value="26">
+              <div class="range-hints"><span>12% от выручки</span><span>48%</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-top">
+                <label class="control-label" for="capInput">Ставка капитализации (Cap Rate)</label>
+                <span class="control-val" id="capVal"></span>
+              </div>
+              <input type="range" id="capInput" min="8" max="16" step="0.5" value="11.5">
+              <div class="range-hints"><span>8%</span><span>16%</span></div>
+            </div>
+          </div>
+
+          <!-- Outputs -->
+          <div class="panel">
+            <div class="scenario-bar" id="scenarioBar">
+              <button type="button" class="scenario-btn" data-scenario="conservative">Консервативный</button>
+              <button type="button" class="scenario-btn is-active" data-scenario="base">Базовый</button>
+              <button type="button" class="scenario-btn" data-scenario="optimistic">Максимальный</button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card highlight">
+                <div class="kpi-title">Прирост Cash Flow / год</div>
+                <div class="kpi-value emerald" id="kpiAnnualGain">—</div>
+                <div class="kpi-sub" id="kpiMonthlyGain">— в мес.</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Возврат из дебиторки</div>
+                <div class="kpi-value accent" id="kpiDebtRelease">—</div>
+                <div class="kpi-sub">разовый приток в оборот</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Эффект на стоимость</div>
+                <div class="kpi-value amber" id="kpiValuation">—</div>
+                <div class="kpi-sub">прирост NOI / Cap Rate</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-header">
+                <strong>Накопленный денежный поток за 12 месяцев (млн ₽)</strong>
+                <div class="legend">
+                  <span class="legend-item"><span class="legend-dot" style="background:#64748b"></span>Текущая модель</span>
+                  <span class="legend-item"><span class="legend-dot" style="background:#34d399"></span>С системой управления</span>
+                </div>
+              </div>
+              <svg id="cashflowChart" class="chart-svg" viewBox="0 0 620 210" aria-label="График накопленного денежного потока на 12 месяцев"></svg>
+            </div>
+
+            <div class="breakdown-list" id="breakdownList"></div>
+
+            <div class="disclaimer">
+              Модельный расчёт: цифры являются ориентировочной оценкой на основе введённых параметров и выбранного сценария. Точные резервы роста, юридические и налоговые ограничения проверяются на этапе диагностики фактической отчётности.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 90-day Interactive Roadmap -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-step">Шаг 3 · Конструктор приоритетов</div>
+          <h2 class="section-title">Отметьте зоны боли — соберём план на первые 90 дней</h2>
+          <p class="section-sub">
+            Вместо типового перечня услуг вы сразу видите, как именно выстраивается работа с вашим объектом по месяцам.
+          </p>
+        </div>
+
+        <div class="roadmap-layout">
+          <div class="lever-list" id="leverList"></div>
+          <div class="phase-box" id="phaseBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tariffs -->
+    <section class="section" id="tariffs">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-step">Шаг 4 · Форматы сотрудничества</div>
+          <h2 class="section-title">Выберите удобный формат входа</h2>
+          <p class="section-sub">
+            Ориентировочный срок окупаемости пересчитывается автоматически по цифрам вашего объекта из симулятора выше. Нажмите на карточку, чтобы добавить формат в итоговое резюме.
+          </p>
+        </div>
+
+        <div class="tariff-grid" id="tariffGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-step">Частые вопросы собственников</div>
+          <h2 class="section-title">Как проходит работа без сбоя текущих операций</h2>
+        </div>
+
+        <div class="faq-grid" id="faqGrid">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger">
+              <span>Не возникнет ли конфликта с нашим главбухом и управляющей компанией?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              Мы не заменяем бухгалтерию и эксплуатацию — мы закрываем уровень управленческого контроля денежных потоков: платёжный календарь, лимиты OPEX, платёжную дисциплину арендаторов и прозрачные отчёты для собственника. Бухгалтерия наоборот разгружается от ручных сводок.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Подходит ли подход для МФК и портфеля с несколькими юрлицами?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              Да. Для МФК, крупных ТРЦ и групп компаний выстраивается консолидированный управленческий кэш-флоу с очисткой внутригрупповых оборотов и раздельным P&amp;L по каждому потоку (офисы, ритейл, развлечения, паркинг, сервис).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Как защищается конфиденциальность наших финансовых данных?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              До передачи любых выгрузок подписывается NDA. На этапе первичной диагностики возможна работа по обезличенным реестрам платежей и сводным таблицам без раскрытия персональных данных контрагентов.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Сколько времени потребуется от собственника или директора?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer">
+              Около 60 минут на стартовое интервью, затем одно еженедельное управленческое совещание по 30–40 минут для утверждения решений по лимитам, спорной дебиторке и приоритетам платежей.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Summary & CTA -->
+    <section class="section" id="summary">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-step">Шаг 5 · Персонализированное резюме</div>
+          <h2 class="section-title">Сохраните расчёт или запросите разбор цифр</h2>
+          <p class="section-sub">
+            Резюме удобно распечатать или переслать партнёрам и финансовой службе. На 20-минутной встрече разберём, как достичь этих показателей на реальной отчётности.
+          </p>
+        </div>
+
+        <div class="summary-layout">
+          <div class="panel">
+            <h3 style="font-size:1.12rem;margin-bottom:4px;">Сводка параметров вашего объекта</h3>
+            <div style="font-size:0.84rem;color:var(--text-muted);" id="summarySubtitle">—</div>
+
+            <div class="summary-grid" id="summaryGrid"></div>
+
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;" id="summaryLeversLine"></div>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Скопировать резюме</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="printPdfBtn">Печать / Сохранить в PDF</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="font-size:1.12rem;margin-bottom:6px;">Зафиксировать расчёт на разбор</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+              Оставьте контакт — мы подготовим чек-лист диагностики под ваш тип объекта и обсудим 3 приоритетные точки роста.
+            </p>
+
+            <form id="leadForm">
+              <div class="form-group">
+                <label class="form-label" for="clientName">Ваше имя</label>
+                <input class="form-input" type="text" id="clientName" placeholder="Например, Дмитрий" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientContact">Телефон, Telegram или Email</label>
+                <input class="form-input" type="text" id="clientContact" placeholder="+7 (___) ___-__-__ или @username" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientComment">Комментарий (необязательно)</label>
+                <textarea class="form-textarea" id="clientComment" placeholder="Например: 2 объекта, нужно объединить отчётность и убрать кассовые разрывы..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Отправить расчёт и записаться на разбор</button>
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CashFlow Estate · Интерактивный прототип КП (пример структуры для настройки под ваш бренд и прайс)</span>
+      <span>БЦ · ТЦ · ТРЦ · МФК</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. СПРАВОЧНИКИ ПО СЕГМЕНТАМ (БЦ / ТЦ / ТРЦ / МФК)
+    // =========================================================================
+    const SEGMENTS = {
+      bc: {
+        name: 'Бизнес-центр (БЦ)',
+        short: 'БЦ',
+        defaults: { gla: 18000, rev: 35, debt: 7.5, opex: 24, cap: 11.5 },
+        insightTitle: 'Ключевой фокус для БЦ:',
+        insightText: 'индексация офисных ставок, контроль дебиторки крупных арендаторов, монетизация паркинга и прозрачное распределение OPEX/эксплуатации.',
+        chips: ['Индексация ставок', 'Дебиторка B2B', 'OPEX на м²']
+      },
+      tc: {
+        name: 'Торговый центр (ТЦ)',
+        short: 'ТЦ',
+        defaults: { gla: 22000, rev: 48, debt: 9.5, opex: 28, cap: 12.0 },
+        insightTitle: 'Ключевой фокус для ТЦ:',
+        insightText: 'сочетание фиксированной ставки и % с товарооборота, защита от кассовых разрывов в низкий сезон и аудит маркетинговых сборов.',
+        chips: ['% с оборота', 'Сезонный кэш-флоу', 'Ревизия OPEX']
+      },
+      trc: {
+        name: 'Торгово-развлекательный центр (ТРЦ)',
+        short: 'ТРЦ',
+        defaults: { gla: 52000, rev: 110, debt: 11.0, opex: 32, cap: 12.5 },
+        insightTitle: 'Ключевой фокус для ТРЦ:',
+        insightText: 'баланс между якорными арендаторами и высокодоходной галереей, контроль коммунальных перевыставлений и соблюдение банковских ковенантов (DSCR).',
+        chips: ['Ковенанты DSCR', 'Якоря vs галерея', 'Коммуналка и CAPEX']
+      },
+      mfk: {
+        name: 'Многофункциональный комплекс (МФК)',
+        short: 'МФК',
+        defaults: { gla: 42000, rev: 92, debt: 8.5, opex: 29, cap: 11.8 },
+        insightTitle: 'Ключевой фокус для МФК:',
+        insightText: 'консолидированный денежный поток по всем зонам (офисы, ритейл, апартаменты, паркинг), очистка внутригрупповых оборотов и раздельная экономика юрлиц.',
+        chips: ['Консолидация юрлиц', 'Раздельный P&L', 'Резерв на CAPEX']
+      }
+    };
+
+    const SCENARIOS = {
+      conservative: { label: 'Консервативный', opexSaveRate: 0.06, revLiftRate: 0.015, debtRecoverRate: 0.45 },
+      base:         { label: 'Базовый',        opexSaveRate: 0.11, revLiftRate: 0.030, debtRecoverRate: 0.65 },
+      optimistic:   { label: 'Максимальный',   opexSaveRate: 0.16, revLiftRate: 0.048, debtRecoverRate: 0.80 }
+    };
+
+    const LEVERS = [
+      {
+        id: 'debt',
+        title: 'Дебиторка и платёжная дисциплина арендаторов',
+        desc: 'Реестр старения долга, автоматический контроль сроков оплаты, регламент претензий и депозитов.',
+        phase1: 'Аудит просроченной задолженности и сегментация должников по риску',
+        phase2: 'Внедрение жёсткого регламента напоминаний, графиков погашения и обеспечительных платежей',
+        phase3: 'Еженедельный дашборд собираемости аренды и предупреждение неплатежей'
+      },
+      {
+        id: 'cashgap',
+        title: 'Ликвидация кассовых разрывов',
+        desc: 'Платёжный календарь на 13 недель, приоритизация платежей, лимиты согласования счетов.',
+        phase1: 'Запуск скользящего платёжного календаря и разделение обязательных / гибких платежей',
+        phase2: 'Настройка заявок на расход, резервных фондов под налоги, кредиты и сезонность',
+        phase3: 'Автоматический прогноз остатков денег и сценарный стресс-тест на квартал'
+      },
+      {
+        id: 'opex',
+        title: 'Ревизия OPEX и эксплуатационных контрактов',
+        desc: 'Анализ клининга, охраны, инженерии, энергоресурсов и перевыставления коммуналки арендаторам.',
+        phase1: 'Бенчмаркинг OPEX на м² и выявление нерыночных/дублирующихся контрактов',
+        phase2: 'Пересмотр условий с ключевыми подрядчиками и закрытие потерь по перевыставлению КУ',
+        phase3: 'Бюджет OPEX с план-фактным контролем отклонений каждый месяц'
+      },
+      {
+        id: 'contracts',
+        title: 'Индексация ставок и контроль оборота',
+        desc: 'Реестр индексаций, пересмотр нерыночных ставок, проверка % с товарооборота и ротация слабых арендаторов.',
+        phase1: 'Сверка договоров аренды на пропущенные индексации и невыполненные условия',
+        phase2: 'Подготовка матрицы пересмотра ставок и сценариев ротации низкодоходных площадей',
+        phase3: 'Регулярный контроль эффективной ставки на м² и заполняемости по зонам'
+      },
+      {
+        id: 'bank',
+        title: 'Кредитный портфель и банковские ковенанты',
+        desc: 'Контроль DSCR/LTV, график обслуживания долга, подготовка отчётности для банков и инвесторов.',
+        phase1: 'Сверка ковенантов по всем кредитным линиям и оценка риска кассовой просадки',
+        phase2: 'Построение финансовой модели для переговоров о ставках или рефинансировании',
+        phase3: 'Ежемесячный инвестиционный пакет отчётов для собственника и кредиторов'
+      }
+    ];
+
+    const TARIFFS = [
+      {
+        id: 'audit',
+        name: 'Экспресс-диагностика Cash Flow',
+        duration: 'Срок: 2–3 недели · разовый проект',
+        priceMln: 0.45,
+        priceText: 'от 450 000 ₽',
+        tag: 'Быстрый старт',
+        features: [
+          'Карта утечек денежного потока и разбор дебиторки',
+          'Оценка резервов по OPEX и пропущенным индексациям',
+          'Приоритизированный план действий на 90 дней',
+          'Защита выводов перед собственником и командой'
+        ]
+      },
+      {
+        id: 'system',
+        name: 'Внедрение системы управления',
+        duration: 'Срок: 2–3 месяца · проект под ключ',
+        priceMln: 1.35,
+        priceText: 'от 1,35 млн ₽',
+        tag: 'Оптимально',
+        features: [
+          'Платёжный календарь и регламенты согласования оплат',
+          'Управленческий P&L / ДДС с разбивкой по зонам и юрлицам',
+          'Система контроля дебиторки и перевыставления КУ',
+          'Обучение вашей команды и передача всех шаблонов'
+        ]
+      },
+      {
+        id: 'cfo',
+        name: 'Внешняя финансовая дирекция',
+        duration: 'Ежемесячное сопровождение',
+        priceMln: 0.35,
+        priceText: 'от 350 000 ₽ / мес',
+        tag: 'Под ключ',
+        features: [
+          'Постоянный контроль план-факта, OPEX и дебиторки',
+          'Подготовка отчётности для собственника и банков (DSCR)',
+          'Участие в переговорах с ключевыми арендаторами и подрядчиками',
+          'Еженедельный финансовый комитет по 30–40 минут'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    const state = {
+      segment: 'bc',
+      scenario: 'base',
+      gla: 18000,
+      rev: 35,
+      debt: 7.5,
+      opex: 24,
+      cap: 11.5,
+      selectedLevers: new Set(['debt', 'cashgap', 'opex']),
+      selectedTariff: 'system'
+    };
+
+    // Форматирование чисел
+    const fmtNum = (n, d = 1) => n.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtInt = (n) => Math.round(n).toLocaleString('ru-RU');
+    const fmtMln = (n) => `${fmtNum(n, n >= 100 ? 0 : 1)} млн ₽`;
+
+    // =========================================================================
+    // 3. РАСЧЁТ МОДЕЛИ
+    // =========================================================================
+    function computeMetrics() {
+      const sc = SCENARIOS[state.scenario];
+      const monthlyOpex = state.rev * (state.opex / 100);
+      const monthlyOpexSave = monthlyOpex * sc.opexSaveRate;
+      const monthlyRevLift = state.rev * sc.revLiftRate;
+      const monthlyGain = monthlyOpexSave + monthlyRevLift;
+      const annualGain = monthlyGain * 12;
+
+      const debtPool = state.rev * (state.debt / 100);
+      const debtRelease = debtPool * sc.debtRecoverRate;
+
+      const valuationLift = state.cap > 0 ? annualGain / (state.cap / 100) : 0;
+      const baseMonthlyNOI = Math.max(0.1, state.rev - monthlyOpex);
+
+      return {
+        monthlyOpex,
+        monthlyOpexSave,
+        monthlyRevLift,
+        monthlyGain,
+        annualGain,
+        debtPool,
+        debtRelease,
+        valuationLift,
+        baseMonthlyNOI
+      };
+    }
+
+    // =========================================================================
+    // 4. ОТРИСОВКА UI
+    // =========================================================================
+    function renderSegmentInsight() {
+      const seg = SEGMENTS[state.segment];
+      const el = document.getElementById('segmentInsight');
+      el.innerHTML = `
+        <div><strong>${seg.insightTitle}</strong> ${seg.insightText}</div>
+        <div class="chip-row">
+          ${seg.chips.map((c) => `<span class="chip">${c}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('glaInput').value = state.gla;
+      document.getElementById('revInput').value = state.rev;
+      document.getElementById('debtInput').value = state.debt;
+      document.getElementById('opexInput').value = state.opex;
+      document.getElementById('capInput').value = state.cap;
+
+      document.getElementById('glaVal').textContent = `${fmtInt(state.gla)} м²`;
+      document.getElementById('revVal').textContent = `${fmtInt(state.rev)} млн ₽`;
+      document.getElementById('debtVal').textContent = `${fmtNum(state.debt, 1)}% (${fmtMln(state.rev * state.debt / 100)})`;
+      document.getElementById('opexVal').textContent = `${fmtInt(state.opex)}% (${fmtMln(state.rev * state.opex / 100)})`;
+      document.getElementById('capVal').textContent = `${fmtNum(state.cap, 1)}%`;
+    }
+
+    function renderCashflowChart(m) {
+      const svg = document.getElementById('cashflowChart');
+      const W = 620, H = 210;
+      const padL = 52, padR = 18, padT = 18, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const basePoints = [];
+      const optPoints = [];
+      for (let i = 1; i <= 12; i++) {
+        basePoints.push(m.baseMonthlyNOI * i);
+        // Постепенный выход на целевой эффект к 3–4 месяцу + возврат дебиторки в первые 3 месяца
+        const ramp = Math.min(1, i / 3);
+        const debtPart = m.debtRelease * Math.min(1, i / 3);
+        optPoints.push(m.baseMonthlyNOI * i + m.monthlyGain * (i * (0.45 + 0.55 * ramp)) + debtPart);
+      }
+
+      const maxVal = Math.max(...optPoints, 1) * 1.1;
+      const x = (idx) => padL + (idx / 11) * plotW;
+      const y = (val) => padT + plotH - (val / maxVal) * plotH;
+
+      let gridHtml = '';
+      for (let g = 0; g <= 3; g++) {
+        const val = (maxVal / 3) * g;
+        const gy = y(val);
+        gridHtml += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1f2d45" stroke-dasharray="4 4"/>`;
+        gridHtml += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#64748b" font-size="11">${fmtNum(val, val >= 100 ? 0 : 1)}</text>`;
+      }
+
+      let xLabels = '';
+      for (let i = 0; i < 12; i++) {
+        if (i % 2 === 0 || i === 11) {
+          xLabels += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="11">${i + 1} мес</text>`;
+        }
+      }
+
+      const basePath = basePoints.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      const optPath = optPoints.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      const areaPath = `${optPath} L${x(11).toFixed(1)},${y(0).toFixed(1)} L${x(0).toFixed(1)},${y(0).toFixed(1)} Z`;
+
+      const lastBase = basePoints[11];
+      const lastOpt = optPoints[11];
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="optGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        <path d="${areaPath}" fill="url(#optGrad)"/>
+        <path d="${basePath}" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <path d="${optPath}" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="${x(11)}" cy="${y(lastBase)}" r="4" fill="#64748b"/>
+        <circle cx="${x(11)}" cy="${y(lastOpt)}" r="4.8" fill="#34d399"/>
+        ${xLabels}
+      `;
+    }
+
+    function renderBreakdown(m) {
+      const total = Math.max(0.01, m.annualGain + m.debtRelease);
+      const items = [
+        { label: 'Оптимизация OPEX и перевыставлений (в год)', val: m.monthlyOpexSave * 12, color: '#34d399' },
+        { label: 'Защита арендного потока и индексация (в год)', val: m.monthlyRevLift * 12, color: '#38bdf8' },
+        { label: 'Высвобождение оборота из дебиторки (разово)', val: m.debtRelease, color: '#fbbf24' }
+      ];
+      document.getElementById('breakdownList').innerHTML = items.map((it) => `
+        <div class="breakdown-row">
+          <span style="color:var(--text-muted)">${it.label}</span>
+          <strong style="font-variant-numeric:tabular-nums">${fmtMln(it.val)}</strong>
+          <div class="breakdown-track">
+            <div class="breakdown-fill" style="width:${Math.min(100, (it.val / total) * 100).toFixed(1)}%;background:${it.color}"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLevers() {
+      const list = document.getElementById('leverList');
+      list.innerHTML = LEVERS.map((lv) => {
+        const active = state.selectedLevers.has(lv.id);
+        return `
+          <label class="lever-card ${active ? 'is-selected' : ''}">
+            <input type="checkbox" data-lever="${lv.id}" ${active ? 'checked' : ''}>
+            <span>
+              <span class="lever-title">${lv.title}</span>
+              <span class="lever-desc">${lv.desc}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      list.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            state.selectedLevers.add(cb.dataset.lever);
+          } else {
+            state.selectedLevers.delete(cb.dataset.lever);
+          }
+          renderLevers();
+          renderRoadmapPhases();
+          renderSummary(computeMetrics());
+        });
+      });
+    }
+
+    function renderRoadmapPhases() {
+      const chosen = LEVERS.filter((l) => state.selectedLevers.has(l.id));
+      const box = document.getElementById('phaseBox');
+      if (chosen.length === 0) {
+        box.innerHTML = `
+          <div style="color:var(--text-muted);font-size:0.94rem;">
+            Отметьте хотя бы одну зону слева, чтобы собрать персональную дорожную карту на 90 дней.
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <h3 style="font-size:1.08rem;margin-bottom:4px;">Ваш персональный план (${chosen.length} фокус-зоны)</h3>
+        <div class="phase-item">
+          <span class="phase-badge phase-1">Дни 1–30 · Диагностика и порядок</span>
+          <ul class="phase-tasks">${chosen.map((c) => `<li>${c.phase1}</li>`).join('')}</ul>
+        </div>
+        <div class="phase-item">
+          <span class="phase-badge phase-2">Дни 31–60 · Внедрение и пересчёт</span>
+          <ul class="phase-tasks">${chosen.map((c) => `<li>${c.phase2}</li>`).join('')}</ul>
+        </div>
+        <div class="phase-item">
+          <span class="phase-badge phase-3">Дни 61–90 · Контроль и результат</span>
+          <ul class="phase-tasks">${chosen.map((c) => `<li>${c.phase3}</li>`).join('')}</ul>
+        </div>
+      `;
+    }
+
+    function renderTariffs(m) {
+      const grid = document.getElementById('tariffGrid');
+      grid.innerHTML = TARIFFS.map((t) => {
+        const selected = state.selectedTariff === t.id;
+        let paybackText = '';
+        if (t.id === 'cfo') {
+          const ratio = m.monthlyGain / t.priceMln;
+          paybackText = ratio >= 1
+            ? `Потенциал покрытия: ×${fmtNum(ratio, 1)} к платежу в мес.`
+            : `Оценивается индивидуально по масштабу`;
+        } else {
+          const months = m.monthlyGain > 0 ? t.priceMln / m.monthlyGain : 99;
+          paybackText = months <= 18
+            ? `Ориентир окупаемости: ~${fmtNum(Math.max(0.5, months), 1)} мес.`
+            : `Ориентир окупаемости: от 18 мес.`;
+        }
+
+        return `
+          <article class="tariff-card ${selected ? 'is-selected' : ''}" data-tariff="${t.id}">
+            <span class="tariff-tag">${t.tag}</span>
+            <h3 class="tariff-name">${t.name}</h3>
+            <div class="tariff-duration">${t.duration}</div>
+            <div class="tariff-price">${t.priceText}</div>
+            <div class="tariff-payback">${paybackText}</div>
+            <ul class="tariff-list">
+              ${t.features.map((f) => `<li><span class="check-icon">✓</span><span>${f}</span></li>`).join('')}
+            </ul>
+            <button type="button" class="btn ${selected ? 'btn-primary' : 'btn-secondary'} btn-sm" style="width:100%;">
+              ${selected ? 'Выбрано в резюме' : 'Выбрать этот формат'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.tariff-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.selectedTariff = card.dataset.tariff;
+          const mNow = computeMetrics();
+          renderTariffs(mNow);
+          renderSummary(mNow);
+        });
+      });
+    }
+
+    function renderSummary(m) {
+      const seg = SEGMENTS[state.segment];
+      const sc = SCENARIOS[state.scenario];
+      const tariff = TARIFFS.find((t) => t.id === state.selectedTariff);
+      const chosenLevers = LEVERS.filter((l) => state.selectedLevers.has(l.id)).map((l) => l.title);
+
+      document.getElementById('summarySubtitle').textContent = `${seg.name} · ${sc.label} сценарий расчёта`;
+
+      document.getElementById('summaryGrid').innerHTML = `
+        <div class="summary-cell">
+          <div class="summary-cell-label">Площадь / Выручка</div>
+          <div class="summary-cell-val">${fmtInt(state.gla)} м² · ${fmtInt(state.rev)} млн ₽/мес</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Дебиторка / OPEX</div>
+          <div class="summary-cell-val">${fmtNum(state.debt, 1)}% · ${fmtInt(state.opex)}%</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Прирост Cash Flow / год</div>
+          <div class="summary-cell-val" style="color:var(--emerald)">+${fmtMln(m.annualGain)}</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Эффект на капитализацию</div>
+          <div class="summary-cell-val" style="color:var(--amber)">+${fmtMln(m.valuationLift)}</div>
+        </div>
+        <div class="summary-cell" style="grid-column: 1 / -1;">
+          <div class="summary-cell-label">Выбранный формат сотрудничества</div>
+          <div class="summary-cell-val" style="color:var(--accent)">${tariff.name} (${tariff.priceText})</div>
+        </div>
+      `;
+
+      document.getElementById('summaryLeversLine').textContent = chosenLevers.length
+        ? `Приоритеты первых 90 дней: ${chosenLevers.join('; ')}.`
+        : 'Приоритеты первых 90 дней пока не выбраны.';
+    }
+
+    function updateAll() {
+      syncInputsFromState();
+      const m = computeMetrics();
+      document.getElementById('kpiAnnualGain').textContent = `+${fmtMln(m.annualGain)}`;
+      document.getElementById('kpiMonthlyGain').textContent = `+${fmtMln(m.monthlyGain)} в мес.`;
+      document.getElementById('kpiDebtRelease').textContent = fmtMln(m.debtRelease);
+      document.getElementById('kpiValuation').textContent = `+${fmtMln(m.valuationLift)}`;
+
+      renderCashflowChart(m);
+      renderBreakdown(m);
+      renderTariffs(m);
+      renderSummary(m);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2800);
+    }
+
+    function buildSummaryPlainText() {
+      const m = computeMetrics();
+      const seg = SEGMENTS[state.segment];
+      const sc = SCENARIOS[state.scenario];
+      const tariff = TARIFFS.find((t) => t.id === state.selectedTariff);
+      const chosenLevers = LEVERS.filter((l) => state.selectedLevers.has(l.id)).map((l) => l.title);
+      return [
+        `Резюме расчёта CashFlow Estate (${seg.name})`,
+        `Параметры: GLA ${fmtInt(state.gla)} м², выручка ${fmtInt(state.rev)} млн ₽/мес, дебиторка ${fmtNum(state.debt, 1)}%, OPEX ${fmtInt(state.opex)}%, Cap Rate ${fmtNum(state.cap, 1)}%`,
+        `Сценарий: ${sc.label}`,
+        `Потенциал прироста Cash Flow: +${fmtMln(m.annualGain)}/год (+${fmtMln(m.monthlyGain)}/мес)`,
+        `Высвобождение из дебиторки: ${fmtMln(m.debtRelease)}`,
+        `Ориентир роста стоимости: +${fmtMln(m.valuationLift)}`,
+        `Выбранный формат: ${tariff.name} (${tariff.priceText})`,
+        `Приоритеты 90 дней: ${chosenLevers.length ? chosenLevers.join(', ') : 'не выбраны'}`
+      ].join('\n');
+    }
+
+    // =========================================================================
+    // 5. ОБРАБОТЧИКИ СОБЫТИЙ
+    // =========================================================================
+    // Мобильное меню
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mainNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mainNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Выбор типа объекта
+    document.querySelectorAll('#segmentGrid .segment-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#segmentGrid .segment-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.segment = btn.dataset.segment;
+        Object.assign(state, SEGMENTS[state.segment].defaults);
+        renderSegmentInsight();
+        updateAll();
+      });
+    });
+
+    // Ползунки
+    ['gla', 'rev', 'debt', 'opex', 'cap'].forEach((key) => {
+      const input = document.getElementById(`${key}Input`);
+      input.addEventListener('input', () => {
+        state[key] = parseFloat(input.value);
+        updateAll();
+      });
+    });
+
+    // Сценарии
+    document.querySelectorAll('#scenarioBar .scenario-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#scenarioBar .scenario-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.scenario = btn.dataset.scenario;
+        updateAll();
+      });
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('.faq-item').classList.toggle('is-open');
+      });
+    });
+
+    // Копирование и печать
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = buildSummaryPlainText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Резюме скопировано в буфер обмена'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Резюме скопировано в буфер обмена');
+      } catch (e) {
+        showToast('Не удалось скопировать автоматически');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('printPdfBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Форма заявки
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const seg = SEGMENTS[state.segment];
+      const tariff = TARIFFS.find((t) => t.id === state.selectedTariff);
+      const m = computeMetrics();
+      const box = document.getElementById('formSuccess');
+      box.textContent = `Спасибо, ${name}! Заявка для ${seg.name} зафиксирована (${contact}). В расчёт прикреплён формат «${tariff.name}» и потенциал +${fmtMln(m.annualGain)}/год. (В рабочей версии данные уходят в вашу CRM или Telegram.)`;
+      box.classList.add('is-visible');
+      e.target.reset();
+      showToast('Заявка успешно зафиксирована');
+    });
+
+    // Инициализация
+    renderSegmentInsight();
+    renderLevers();
+    renderRoadmapPhases();
+    updateAll();
+  </script>
+</body>
+</html>
