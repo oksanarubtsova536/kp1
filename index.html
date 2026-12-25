@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивное коммерческое предложение CashFlow Estate: расчёт потерь денежного потока, роста NOI и плана действий на 90 дней для БЦ, ТЦ, ТРЦ и МФК.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CashFlow Estate — Управление финансовыми потоками БЦ, ТЦ, ТРЦ и МФК">
+  <meta property="og:description" content="Интерактивный расчёт потерь денежного потока, возврата дебиторки, влияния на капитализацию и план действий на 90 дней.">
   <title>Интерактивное КП — Управление финансовыми потоками БЦ, ТЦ, ТРЦ и МФК</title>
   <style>
     :root {
@@ -14,8 +18,8 @@
       --border: #22304a;
       --border-strong: #31466b;
       --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-muted: #b0bfd4;
+      --text-dim: #9fb0c7;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --accent-hover: #0ea5e9;
@@ -46,7 +50,6 @@
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
     .container {
@@ -84,6 +87,7 @@
       font-size: 1.08rem;
       letter-spacing: -0.02em;
       white-space: nowrap;
+      min-width: 0;
     }
 
     .brand-mark {
@@ -126,6 +130,7 @@
       border-radius: 8px;
       padding: 8px 10px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Buttons */
@@ -143,7 +148,10 @@
       border: 1px solid transparent;
       cursor: pointer;
       transition: all 0.2s ease;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+      max-width: 100%;
     }
 
     .btn-primary {
@@ -168,8 +176,8 @@
     }
 
     .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 9px 14px;
+      font-size: 0.875rem;
     }
 
     /* Hero */
@@ -190,13 +198,14 @@
       background: var(--accent-soft);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--accent);
-      font-size: 0.82rem;
+      font-size: 13px;
       font-weight: 600;
       margin-bottom: 18px;
+      max-width: 100%;
     }
 
     .hero-title {
-      font-size: clamp(1.9rem, 4.2vw, 3.05rem);
+      font-size: clamp(1.8rem, 4.2vw, 3.05rem);
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -0.03em;
@@ -212,7 +221,7 @@
     }
 
     .segment-label {
-      font-size: 0.82rem;
+      font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-dim);
@@ -222,7 +231,7 @@
 
     .segment-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -237,6 +246,7 @@
       font-family: inherit;
       cursor: pointer;
       transition: all 0.2s ease;
+      min-width: 0;
     }
 
     .segment-btn:hover {
@@ -258,8 +268,8 @@
     }
 
     .segment-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 13px;
+      color: var(--text-dim);
       display: block;
     }
 
@@ -293,7 +303,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--emerald);
-      font-size: 0.78rem;
+      font-size: 13px;
       font-weight: 600;
     }
 
@@ -308,7 +318,7 @@
     }
 
     .section-step {
-      font-size: 0.8rem;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -332,7 +342,7 @@
     /* Simulator Layout */
     .sim-layout {
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
       gap: 22px;
       align-items: start;
     }
@@ -342,6 +352,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
+      min-width: 0;
     }
 
     .control-group {
@@ -356,7 +367,8 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       margin-bottom: 8px;
     }
 
@@ -370,7 +382,6 @@
       font-size: 0.98rem;
       font-weight: 700;
       color: var(--accent);
-      white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
@@ -409,15 +420,16 @@
     .range-hints {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      gap: 8px;
+      font-size: 13px;
       color: var(--text-dim);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     /* Scenario Switcher */
     .scenario-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -427,14 +439,18 @@
     }
 
     .scenario-btn {
-      padding: 9px 8px;
+      min-width: 0;
+      padding: 9px 6px;
       border: none;
       border-radius: 7px;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 13px;
       font-weight: 600;
+      line-height: 1.25;
+      white-space: normal;
+      overflow-wrap: break-word;
       cursor: pointer;
       transition: all 0.18s ease;
     }
@@ -448,7 +464,7 @@
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -458,6 +474,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 16px;
+      min-width: 0;
     }
 
     .kpi-card.highlight {
@@ -466,8 +483,8 @@
     }
 
     .kpi-title {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 13px;
+      color: var(--text-dim);
       margin-bottom: 6px;
     }
 
@@ -476,7 +493,8 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .kpi-value.emerald { color: var(--emerald); }
@@ -484,7 +502,7 @@
     .kpi-value.amber { color: var(--amber); }
 
     .kpi-sub {
-      font-size: 0.75rem;
+      font-size: 13px;
       color: var(--text-dim);
     }
 
@@ -504,14 +522,15 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .legend {
       display: flex;
+      flex-wrap: wrap;
       gap: 14px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 13px;
+      color: var(--text-dim);
     }
 
     .legend-item {
@@ -524,6 +543,7 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .chart-svg {
@@ -541,10 +561,10 @@
 
     .breakdown-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 6px 12px;
       align-items: center;
-      font-size: 0.84rem;
+      font-size: 13.5px;
     }
 
     .breakdown-track {
@@ -562,19 +582,19 @@
     }
 
     .disclaimer {
-      font-size: 0.76rem;
+      font-size: 13px;
       color: var(--text-dim);
-      line-height: 1.45;
-      padding: 10px 12px;
+      line-height: 1.5;
+      padding: 12px 14px;
       border-radius: 8px;
-      background: rgba(15, 23, 38, 0.7);
+      background: rgba(15, 23, 38, 0.85);
       border: 1px solid var(--border);
     }
 
     /* Roadmap & Problem Checkboxes */
     .roadmap-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 22px;
       align-items: start;
     }
@@ -582,6 +602,7 @@
     .lever-list {
       display: grid;
       gap: 10px;
+      min-width: 0;
     }
 
     .lever-card {
@@ -594,6 +615,7 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.18s ease;
+      min-width: 0;
     }
 
     .lever-card:hover {
@@ -623,8 +645,8 @@
     }
 
     .lever-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 13px;
+      color: var(--text-dim);
       display: block;
     }
 
@@ -633,6 +655,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
+      min-width: 0;
     }
 
     .phase-item {
@@ -647,13 +670,12 @@
 
     .phase-badge {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .phase-1 { background: var(--accent-soft); color: var(--accent); }
@@ -664,7 +686,7 @@
       list-style: none;
       display: grid;
       gap: 6px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
     }
 
@@ -683,7 +705,7 @@
     /* Tariffs */
     .tariff-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -698,6 +720,7 @@
       cursor: pointer;
       transition: all 0.2s ease;
       position: relative;
+      min-width: 0;
     }
 
     .tariff-card:hover {
@@ -711,28 +734,33 @@
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
 
+    .tariff-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .tariff-tag {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      font-size: 0.72rem;
+      font-size: 13px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       background: var(--emerald-soft);
       color: var(--emerald);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tariff-name {
       font-size: 1.15rem;
       font-weight: 700;
-      padding-right: 78px;
     }
 
     .tariff-duration {
-      font-size: 0.82rem;
+      font-size: 13px;
       color: var(--text-dim);
-      margin-top: -10px;
+      margin-top: -8px;
     }
 
     .tariff-price {
@@ -743,10 +771,10 @@
     }
 
     .tariff-payback {
-      font-size: 0.82rem;
+      font-size: 13px;
       color: var(--emerald);
       background: var(--emerald-soft);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       font-weight: 600;
     }
@@ -755,7 +783,7 @@
       list-style: none;
       display: grid;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 6px;
       flex: 1;
@@ -784,7 +812,6 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      overflow: hidden;
     }
 
     .faq-trigger {
@@ -807,7 +834,7 @@
     .faq-answer {
       display: none;
       padding: 0 18px 16px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.55;
     }
@@ -827,17 +854,21 @@
       transform: rotate(45deg);
     }
 
-    /* Final Summary + Form */
+    /* Final Summary + Discuss Block */
     .summary-layout {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: 22px;
       align-items: start;
     }
 
+    .print-only-brand {
+      display: none;
+    }
+
     .summary-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin: 16px 0 18px;
     }
@@ -847,10 +878,15 @@
       border-radius: 9px;
       background: var(--bg-input);
       border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .summary-cell-full {
+      grid-column: 1 / -1;
     }
 
     .summary-cell-label {
-      font-size: 0.74rem;
+      font-size: 13px;
       color: var(--text-dim);
       margin-bottom: 3px;
     }
@@ -860,60 +896,49 @@
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-meta-line {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
     }
 
     .summary-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: 16px;
     }
 
-    .form-group {
-      margin-bottom: 14px;
+    .discuss-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .form-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .form-input,
-    .form-textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 9px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: inherit;
+    .discuss-text {
       font-size: 0.95rem;
-    }
-
-    .form-input:focus,
-    .form-textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .form-textarea {
-      min-height: 82px;
-      resize: vertical;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
     .toast {
       position: fixed;
       bottom: 22px;
       right: 22px;
+      left: 22px;
+      max-width: 380px;
+      margin-left: auto;
       z-index: 200;
       background: var(--bg-card);
       border: 1px solid var(--emerald);
       color: var(--text);
       padding: 12px 16px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 13.5px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       display: none;
     }
@@ -922,26 +947,10 @@
       display: block;
     }
 
-    .form-success {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 9px;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #a7f3d0;
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .form-success.is-visible {
-      display: block;
-    }
-
     .footer {
       padding: 26px 0;
       color: var(--text-dim);
-      font-size: 0.84rem;
+      font-size: 13px;
     }
 
     .footer-inner {
@@ -952,34 +961,44 @@
       gap: 12px;
     }
 
+    .footer-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
     /* Responsive */
     @media (max-width: 980px) {
       .sim-layout,
       .roadmap-layout,
       .summary-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .tariff-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .segment-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 680px) {
       .kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .summary-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .segment-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .menu-toggle {
@@ -1008,38 +1027,151 @@
       }
 
       .hero {
-        padding: 40px 0 32px;
+        padding: 36px 0 30px;
       }
 
       .section {
-        padding: 40px 0;
+        padding: 38px 0;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      .summary-actions .btn {
+        width: 100%;
       }
     }
 
-    /* Print / PDF styles */
-    @media print {
-      body {
-        background: #ffffff;
-        color: #0f172a;
+    @media (max-width: 430px) {
+      .scenario-bar {
+        grid-template-columns: minmax(0, 1fr);
       }
-      .header, .menu-toggle, .summary-actions, #leadForm, .toast, .footer {
+
+      .scenario-btn {
+        padding: 10px 10px;
+        font-size: 13px;
+      }
+
+      .tariff-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Print / PDF styles: only summary on one A4 sheet */
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 12pt;
+        line-height: 1.4;
+      }
+
+      .header,
+      .hero,
+      #simulator,
+      #roadmap,
+      #tariffs,
+      #faq,
+      .footer,
+      .toast,
+      #summary .section-header,
+      .summary-actions,
+      #discussBlock {
         display: none !important;
       }
-      .panel, .kpi-card, .tariff-card, .phase-box, .lever-card, .summary-cell, .chart-box {
-        background: #f8fafc !important;
-        border-color: #cbd5e1 !important;
+
+      main,
+      #summary,
+      #summary .container,
+      .summary-layout {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+
+      #summaryCard {
+        display: block !important;
+        background: #ffffff !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        padding: 18px 20px !important;
         color: #0f172a !important;
         break-inside: avoid;
+        page-break-inside: avoid;
       }
-      .section {
-        padding: 20px 0;
-        border-color: #cbd5e1;
+
+      .print-only-brand {
+        display: block !important;
+        font-size: 18pt;
+        font-weight: 800;
+        color: #0f172a !important;
+        border-bottom: 1.5px solid #cbd5e1;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
       }
-      .text-muted, .kpi-title, .section-sub, .segment-desc, .lever-desc, .tariff-list {
+
+      .print-only-brand span {
+        display: block;
+        font-size: 10.5pt;
+        font-weight: 500;
+        color: #334155 !important;
+        margin-top: 2px;
+      }
+
+      #summaryCard h3,
+      #summarySubtitle,
+      .summary-cell-label,
+      .summary-cell-val,
+      .summary-meta-line,
+      .summary-meta-line a {
+        color: #0f172a !important;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin: 12px 0 14px !important;
+      }
+
+      .summary-cell {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 9px 11px !important;
+        break-inside: avoid;
+      }
+
+      .summary-cell-label {
+        font-size: 9pt !important;
         color: #334155 !important;
       }
-      .summary-layout {
-        grid-template-columns: 1fr;
+
+      .summary-cell-val {
+        font-size: 11pt !important;
+        color: #0f172a !important;
+      }
+
+      .summary-meta-line {
+        font-size: 10pt !important;
+        color: #1e293b !important;
+        margin-bottom: 8px !important;
       }
     }
   </style>
@@ -1075,7 +1207,7 @@
           <li><a class="nav-link" href="#roadmap">План 90 дней</a></li>
           <li><a class="nav-link" href="#tariffs">Форматы работы</a></li>
           <li><a class="nav-link" href="#faq">Вопросы</a></li>
-          <li><a class="btn btn-primary btn-sm" href="#summary">Резюме и заявка</a></li>
+          <li><a class="btn btn-primary btn-sm" href="#summary">Резюме и Telegram</a></li>
         </ul>
       </nav>
     </div>
@@ -1205,7 +1337,7 @@
               <div class="chart-header">
                 <strong>Накопленный денежный поток за 12 месяцев (млн ₽)</strong>
                 <div class="legend">
-                  <span class="legend-item"><span class="legend-dot" style="background:#64748b"></span>Текущая модель</span>
+                  <span class="legend-item"><span class="legend-dot" style="background:#9fb0c7"></span>Текущая модель</span>
                   <span class="legend-item"><span class="legend-dot" style="background:#34d399"></span>С системой управления</span>
                 </div>
               </div>
@@ -1307,25 +1439,31 @@
       </div>
     </section>
 
-    <!-- Final Summary & CTA -->
+    <!-- Final Summary & Discuss in Telegram -->
     <section class="section" id="summary">
       <div class="container">
         <div class="section-header">
           <div class="section-step">Шаг 5 · Персонализированное резюме</div>
-          <h2 class="section-title">Сохраните расчёт или запросите разбор цифр</h2>
+          <h2 class="section-title">Сохраните расчёт или обсудите цифры</h2>
           <p class="section-sub">
-            Резюме удобно распечатать или переслать партнёрам и финансовой службе. На 20-минутной встрече разберём, как достичь этих показателей на реальной отчётности.
+            Резюме удобно распечатать на одном листе A4 или переслать партнёрам и финансовой службе.
           </p>
         </div>
 
         <div class="summary-layout">
-          <div class="panel">
+          <div class="panel" id="summaryCard">
+            <div class="print-only-brand">
+              CashFlow Estate — Коммерческое предложение
+              <span>Управление финансовыми потоками БЦ, ТЦ, ТРЦ и МФК</span>
+            </div>
+
             <h3 style="font-size:1.12rem;margin-bottom:4px;">Сводка параметров вашего объекта</h3>
-            <div style="font-size:0.84rem;color:var(--text-muted);" id="summarySubtitle">—</div>
+            <div style="font-size:13.5px;color:var(--text-muted);" id="summarySubtitle">—</div>
 
             <div class="summary-grid" id="summaryGrid"></div>
 
-            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;" id="summaryLeversLine"></div>
+            <div class="summary-meta-line" id="summaryLeversLine"></div>
+            <div class="summary-meta-line">Telegram для связи: <a class="footer-link" href="https://t.me/OksanaRubsova" target="_blank" rel="noopener noreferrer">https://t.me/OksanaRubsova</a></div>
 
             <div class="summary-actions">
               <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Скопировать резюме</button>
@@ -1333,28 +1471,10 @@
             </div>
           </div>
 
-          <div class="panel">
-            <h3 style="font-size:1.12rem;margin-bottom:6px;">Зафиксировать расчёт на разбор</h3>
-            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
-              Оставьте контакт — мы подготовим чек-лист диагностики под ваш тип объекта и обсудим 3 приоритетные точки роста.
-            </p>
-
-            <form id="leadForm">
-              <div class="form-group">
-                <label class="form-label" for="clientName">Ваше имя</label>
-                <input class="form-input" type="text" id="clientName" placeholder="Например, Дмитрий" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="clientContact">Телефон, Telegram или Email</label>
-                <input class="form-input" type="text" id="clientContact" placeholder="+7 (___) ___-__-__ или @username" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="clientComment">Комментарий (необязательно)</label>
-                <textarea class="form-textarea" id="clientComment" placeholder="Например: 2 объекта, нужно объединить отчётность и убрать кассовые разрывы..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Отправить расчёт и записаться на разбор</button>
-              <div class="form-success" id="formSuccess" role="status" aria-live="polite"></div>
-            </form>
+          <div class="panel discuss-panel" id="discussBlock">
+            <h3 style="font-size:1.15rem;">Обсудить расчёт</h3>
+            <p class="discuss-text">Резюме скопируется само, вставьте его в сообщение</p>
+            <a class="btn btn-primary" id="tgDiscussBtn" href="https://t.me/OksanaRubsova" target="_blank" rel="noopener noreferrer" style="width:100%;">Написать в Telegram</a>
           </div>
         </div>
       </div>
@@ -1363,14 +1483,16 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>CashFlow Estate · Интерактивный прототип КП (пример структуры для настройки под ваш бренд и прайс)</span>
-      <span>БЦ · ТЦ · ТРЦ · МФК</span>
+      <span>Рубцова Оксана, Финансовый консультант / Операционный директор — финансовое моделирование управления коммерческой недвижимостью с целью достижения максимальной прибыли</span>
+      <a class="footer-link" href="https://t.me/OksanaRubsova" target="_blank" rel="noopener noreferrer">Telegram: @OksanaRubsova</a>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const TELEGRAM_URL = 'https://t.me/OksanaRubsova';
+
     // =========================================================================
     // 1. СПРАВОЧНИКИ ПО СЕГМЕНТАМ (БЦ / ТЦ / ТРЦ / МФК)
     // =========================================================================
@@ -1518,10 +1640,19 @@
       selectedTariff: 'system'
     };
 
-    // Форматирование чисел
+    // Форматирование чисел и склонений
     const fmtNum = (n, d = 1) => n.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
     const fmtInt = (n) => Math.round(n).toLocaleString('ru-RU');
     const fmtMln = (n) => `${fmtNum(n, n >= 100 ? 0 : 1)} млн ₽`;
+
+    function pluralFocusZones(n) {
+      const abs = Math.abs(n) % 100;
+      const mod10 = abs % 10;
+      if (abs > 10 && abs < 20) return 'фокус-зон';
+      if (mod10 === 1) return 'фокус-зона';
+      if (mod10 >= 2 && mod10 <= 4) return 'фокус-зоны';
+      return 'фокус-зон';
+    }
 
     // =========================================================================
     // 3. РАСЧЁТ МОДЕЛИ
@@ -1584,7 +1715,7 @@
     function renderCashflowChart(m) {
       const svg = document.getElementById('cashflowChart');
       const W = 620, H = 210;
-      const padL = 52, padR = 18, padT = 18, padB = 30;
+      const padL = 54, padR = 18, padT = 18, padB = 30;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
@@ -1592,7 +1723,6 @@
       const optPoints = [];
       for (let i = 1; i <= 12; i++) {
         basePoints.push(m.baseMonthlyNOI * i);
-        // Постепенный выход на целевой эффект к 3–4 месяцу + возврат дебиторки в первые 3 месяца
         const ramp = Math.min(1, i / 3);
         const debtPart = m.debtRelease * Math.min(1, i / 3);
         optPoints.push(m.baseMonthlyNOI * i + m.monthlyGain * (i * (0.45 + 0.55 * ramp)) + debtPart);
@@ -1606,14 +1736,14 @@
       for (let g = 0; g <= 3; g++) {
         const val = (maxVal / 3) * g;
         const gy = y(val);
-        gridHtml += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1f2d45" stroke-dasharray="4 4"/>`;
-        gridHtml += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#64748b" font-size="11">${fmtNum(val, val >= 100 ? 0 : 1)}</text>`;
+        gridHtml += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#22304a" stroke-dasharray="4 4"/>`;
+        gridHtml += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#9fb0c7" font-size="13">${fmtNum(val, val >= 100 ? 0 : 1)}</text>`;
       }
 
       let xLabels = '';
       for (let i = 0; i < 12; i++) {
         if (i % 2 === 0 || i === 11) {
-          xLabels += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="11">${i + 1} мес</text>`;
+          xLabels += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" fill="#9fb0c7" font-size="13">${i + 1} мес</text>`;
         }
       }
 
@@ -1633,9 +1763,9 @@
         </defs>
         ${gridHtml}
         <path d="${areaPath}" fill="url(#optGrad)"/>
-        <path d="${basePath}" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <path d="${basePath}" fill="none" stroke="#9fb0c7" stroke-width="2.2" stroke-dasharray="5 4"/>
         <path d="${optPath}" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="${x(11)}" cy="${y(lastBase)}" r="4" fill="#64748b"/>
+        <circle cx="${x(11)}" cy="${y(lastBase)}" r="4" fill="#9fb0c7"/>
         <circle cx="${x(11)}" cy="${y(lastOpt)}" r="4.8" fill="#34d399"/>
         ${xLabels}
       `;
@@ -1701,7 +1831,7 @@
       }
 
       box.innerHTML = `
-        <h3 style="font-size:1.08rem;margin-bottom:4px;">Ваш персональный план (${chosen.length} фокус-зоны)</h3>
+        <h3 style="font-size:1.08rem;margin-bottom:4px;">Ваш персональный план (${chosen.length} ${pluralFocusZones(chosen.length)})</h3>
         <div class="phase-item">
           <span class="phase-badge phase-1">Дни 1–30 · Диагностика и порядок</span>
           <ul class="phase-tasks">${chosen.map((c) => `<li>${c.phase1}</li>`).join('')}</ul>
@@ -1736,8 +1866,10 @@
 
         return `
           <article class="tariff-card ${selected ? 'is-selected' : ''}" data-tariff="${t.id}">
-            <span class="tariff-tag">${t.tag}</span>
-            <h3 class="tariff-name">${t.name}</h3>
+            <div class="tariff-top-row">
+              <h3 class="tariff-name">${t.name}</h3>
+              <span class="tariff-tag">${t.tag}</span>
+            </div>
             <div class="tariff-duration">${t.duration}</div>
             <div class="tariff-price">${t.priceText}</div>
             <div class="tariff-payback">${paybackText}</div>
@@ -1771,22 +1903,34 @@
 
       document.getElementById('summaryGrid').innerHTML = `
         <div class="summary-cell">
-          <div class="summary-cell-label">Площадь / Выручка</div>
-          <div class="summary-cell-val">${fmtInt(state.gla)} м² · ${fmtInt(state.rev)} млн ₽/мес</div>
+          <div class="summary-cell-label">Арендопригодная площадь (GLA)</div>
+          <div class="summary-cell-val">${fmtInt(state.gla)} м²</div>
         </div>
         <div class="summary-cell">
-          <div class="summary-cell-label">Дебиторка / OPEX</div>
-          <div class="summary-cell-val">${fmtNum(state.debt, 1)}% · ${fmtInt(state.opex)}%</div>
+          <div class="summary-cell-label">Средняя выручка в месяц</div>
+          <div class="summary-cell-val">${fmtInt(state.rev)} млн ₽</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Просроченная дебиторка</div>
+          <div class="summary-cell-val">${fmtNum(state.debt, 1)}% (${fmtMln(m.debtPool)})</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">OPEX / Cap Rate</div>
+          <div class="summary-cell-val">${fmtInt(state.opex)}% (${fmtMln(m.monthlyOpex)}) · ${fmtNum(state.cap, 1)}%</div>
         </div>
         <div class="summary-cell">
           <div class="summary-cell-label">Прирост Cash Flow / год</div>
-          <div class="summary-cell-val" style="color:var(--emerald)">+${fmtMln(m.annualGain)}</div>
+          <div class="summary-cell-val" style="color:var(--emerald)">+${fmtMln(m.annualGain)} (+${fmtMln(m.monthlyGain)}/мес)</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-cell-label">Возврат из дебиторки (разово)</div>
+          <div class="summary-cell-val" style="color:var(--accent)">${fmtMln(m.debtRelease)}</div>
         </div>
         <div class="summary-cell">
           <div class="summary-cell-label">Эффект на капитализацию</div>
           <div class="summary-cell-val" style="color:var(--amber)">+${fmtMln(m.valuationLift)}</div>
         </div>
-        <div class="summary-cell" style="grid-column: 1 / -1;">
+        <div class="summary-cell">
           <div class="summary-cell-label">Выбранный формат сотрудничества</div>
           <div class="summary-cell-val" style="color:var(--accent)">${tariff.name} (${tariff.priceText})</div>
         </div>
@@ -1827,82 +1971,16 @@
       const chosenLevers = LEVERS.filter((l) => state.selectedLevers.has(l.id)).map((l) => l.title);
       return [
         `Резюме расчёта CashFlow Estate (${seg.name})`,
-        `Параметры: GLA ${fmtInt(state.gla)} м², выручка ${fmtInt(state.rev)} млн ₽/мес, дебиторка ${fmtNum(state.debt, 1)}%, OPEX ${fmtInt(state.opex)}%, Cap Rate ${fmtNum(state.cap, 1)}%`,
+        `Параметры: GLA ${fmtInt(state.gla)} м², выручка ${fmtInt(state.rev)} млн ₽/мес, дебиторка ${fmtNum(state.debt, 1)}% (${fmtMln(m.debtPool)}), OPEX ${fmtInt(state.opex)}% (${fmtMln(m.monthlyOpex)}), Cap Rate ${fmtNum(state.cap, 1)}%`,
         `Сценарий: ${sc.label}`,
         `Потенциал прироста Cash Flow: +${fmtMln(m.annualGain)}/год (+${fmtMln(m.monthlyGain)}/мес)`,
         `Высвобождение из дебиторки: ${fmtMln(m.debtRelease)}`,
         `Ориентир роста стоимости: +${fmtMln(m.valuationLift)}`,
         `Выбранный формат: ${tariff.name} (${tariff.priceText})`,
-        `Приоритеты 90 дней: ${chosenLevers.length ? chosenLevers.join(', ') : 'не выбраны'}`
+        `Приоритеты 90 дней: ${chosenLevers.length ? chosenLevers.join(', ') : 'не выбраны'}`,
+        `Telegram: ${TELEGRAM_URL}`
       ].join('\n');
     }
-
-    // =========================================================================
-    // 5. ОБРАБОТЧИКИ СОБЫТИЙ
-    // =========================================================================
-    // Мобильное меню
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    mainNav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Выбор типа объекта
-    document.querySelectorAll('#segmentGrid .segment-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#segmentGrid .segment-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.segment = btn.dataset.segment;
-        Object.assign(state, SEGMENTS[state.segment].defaults);
-        renderSegmentInsight();
-        updateAll();
-      });
-    });
-
-    // Ползунки
-    ['gla', 'rev', 'debt', 'opex', 'cap'].forEach((key) => {
-      const input = document.getElementById(`${key}Input`);
-      input.addEventListener('input', () => {
-        state[key] = parseFloat(input.value);
-        updateAll();
-      });
-    });
-
-    // Сценарии
-    document.querySelectorAll('#scenarioBar .scenario-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#scenarioBar .scenario-btn').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.scenario = btn.dataset.scenario;
-        updateAll();
-      });
-    });
-
-    // FAQ
-    document.querySelectorAll('.faq-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.closest('.faq-item').classList.toggle('is-open');
-      });
-    });
-
-    // Копирование и печать
-    document.getElementById('copySummaryBtn').addEventListener('click', () => {
-      const text = buildSummaryPlainText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('Резюме скопировано в буфер обмена'))
-          .catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    });
 
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
@@ -1920,23 +1998,72 @@
       document.body.removeChild(ta);
     }
 
-    document.getElementById('printPdfBtn').addEventListener('click', () => {
-      window.print();
+    function copySummaryText() {
+      const text = buildSummaryPlainText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Резюме скопировано в буфер обмена'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    // =========================================================================
+    // 5. ОБРАБОТЧИКИ СОБЫТИЙ
+    // =========================================================================
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mainNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mainNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
     });
 
-    // Форма заявки
-    document.getElementById('leadForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const contact = document.getElementById('clientContact').value.trim();
-      const seg = SEGMENTS[state.segment];
-      const tariff = TARIFFS.find((t) => t.id === state.selectedTariff);
-      const m = computeMetrics();
-      const box = document.getElementById('formSuccess');
-      box.textContent = `Спасибо, ${name}! Заявка для ${seg.name} зафиксирована (${contact}). В расчёт прикреплён формат «${tariff.name}» и потенциал +${fmtMln(m.annualGain)}/год. (В рабочей версии данные уходят в вашу CRM или Telegram.)`;
-      box.classList.add('is-visible');
-      e.target.reset();
-      showToast('Заявка успешно зафиксирована');
+    document.querySelectorAll('#segmentGrid .segment-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#segmentGrid .segment-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.segment = btn.dataset.segment;
+        Object.assign(state, SEGMENTS[state.segment].defaults);
+        renderSegmentInsight();
+        updateAll();
+      });
+    });
+
+    ['gla', 'rev', 'debt', 'opex', 'cap'].forEach((key) => {
+      const input = document.getElementById(`${key}Input`);
+      input.addEventListener('input', () => {
+        state[key] = parseFloat(input.value);
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('#scenarioBar .scenario-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#scenarioBar .scenario-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.scenario = btn.dataset.scenario;
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('.faq-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('.faq-item').classList.toggle('is-open');
+      });
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', copySummaryText);
+    document.getElementById('tgDiscussBtn').addEventListener('click', copySummaryText);
+
+    document.getElementById('printPdfBtn').addEventListener('click', () => {
+      window.print();
     });
 
     // Инициализация
